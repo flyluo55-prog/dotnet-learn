@@ -1,0 +1,32 @@
+@page "/"
+<PageTitle>学习总览 - Blazor Enterprise Lab</PageTitle>
+<div class="page-heading">
+    <div><div class="eyebrow">WELCOME TO YOUR LEARNING WORKSPACE</div><h1>Blazor 全栈学习平台</h1><p>以企业级业务场景为练习，逐步掌握 C#、.NET、Blazor 与全栈工程实践。</p></div>
+    <span class="version-tag">学习工程 · v1.0</span>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-4"><div class="metric-card"><div class="metric-label">学习模块</div><div class="metric-value">12</div><div class="metric-note">从语言基础到企业架构</div></div></div>
+    <div class="col-12 col-md-4"><div class="metric-card"><div class="metric-label">业务示例</div><div class="metric-value">患者管理</div><div class="metric-note">CRUD、表单与 API</div></div></div>
+    <div class="col-12 col-md-4"><div class="metric-card"><div class="metric-label">渲染模式</div><div class="metric-value">Server</div><div class="metric-note">可继续扩展 WASM / Auto</div></div></div>
+</div>
+<div class="row g-3">
+    <div class="col-12 col-xl-8"><div class="content-card h-100"><h2>学习路线</h2><p>按模块逐步完成知识学习、源码阅读和实战练习。</p>
+        @foreach (var item in LearningModules) {
+            <div class="learning-item"><div class="learning-number">@item.Number</div><div class="flex-grow-1"><strong>@item.Title</strong><div class="text-muted small">@item.Description</div></div><span class="text-muted small">@item.Level</span></div>
+        }
+    </div></div>
+    <div class="col-12 col-xl-4"><div class="content-card mb-3"><h2>开始实践</h2><p class="text-muted">从患者管理模块开始，观察组件、服务和数据库之间的协作。</p><a class="btn btn-primary w-100" href="/patients">打开患者管理</a><a class="btn btn-outline-secondary w-100 mt-2" href="/architecture">查看高级知识地图</a></div><div class="content-card"><h2>学习原则</h2><ul class="principle-list"><li>理解机制，而不只是复制代码</li><li>关注边界、职责与可测试性</li><li>从小功能逐步演进到模块化系统</li><li>每个阶段都要完成练习和复盘</li></ul></div></div>
+</div>
+@code {
+    private static readonly (string Number, string Title, string Description, string Level)[] LearningModules = [
+        ("01", "C# 与 .NET 运行时", "泛型、LINQ、异步、GC、JIT 与 CLR", "基础"),
+        ("02", "Razor Components", "组件生命周期、参数、事件与渲染", "基础"),
+        ("03", "Blazor 高级组件", "RenderFragment、动态组件、状态管理", "进阶"),
+        ("04", "渲染模式与 JS Interop", "SSR、Server、WebAssembly、Auto", "进阶"),
+        ("05", "ASP.NET Core", "Middleware、DI、Endpoint、Options", "进阶"),
+        ("06", "EF Core 与 PostgreSQL", "映射、迁移、事务、并发与查询", "进阶"),
+        ("07", "安全与认证授权", "Identity、Cookie、JWT、Policy、RBAC", "高级"),
+        ("08", "企业级架构", "DDD、CQRS、领域事件、Outbox", "高级"),
+        ("09", "测试与工程化", "xUnit、Playwright、Docker、CI/CD", "高级")
+    ];
+}

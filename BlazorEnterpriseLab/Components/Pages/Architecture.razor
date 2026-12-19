@@ -1,0 +1,18 @@
+@page "/architecture"
+<PageTitle>架构与高级知识</PageTitle>
+<div class="page-heading"><div><div class="eyebrow">KNOWLEDGE MAP</div><h1>架构与高级知识</h1><p>从语言基础到企业级架构的系统学习地图。</p></div></div>
+<div class="content-card"><h2>.NET / Blazor 高级知识清单</h2>
+@foreach (var group in Topics) {
+    <section class="mb-4"><h3>@group.Title</h3><p class="text-muted">@group.Description</p><div class="d-flex flex-wrap gap-2">@foreach (var item in group.Items) { <span class="code-pill">@item</span> }</div></section>
+}
+</div>
+@code {
+    private static readonly (string Title, string Description, string[] Items)[] Topics = [
+        ("C# 与运行时", "理解语言特性与 CLR 执行机制。", ["泛型 / 委托 / 事件", "LINQ / 表达式树", "反射 / 特性 / 源生成器", "GC / JIT / Span", "Task / async-await"]),
+        ("Blazor 组件模型", "掌握组件渲染、复用与状态流转。", ["组件生命周期", "参数与 EventCallback", "RenderFragment", "动态组件", "虚拟化与表单验证"]),
+        ("渲染与互操作", "理解不同渲染模式及浏览器边界。", ["Static SSR", "Interactive Server", "WebAssembly", "Interactive Auto", "JS Interop / 模块隔离"]),
+        ("ASP.NET Core 与数据", "掌握服务端管道、数据访问和 API。", ["Middleware / DI", "Minimal API / Endpoint", "EF Core / 迁移", "事务 / 并发控制", "缓存 / Dapper"]),
+        ("安全与企业架构", "构建可维护、可测试的业务系统。", ["Identity / Cookie / JWT", "RBAC / Policy", "DDD / CQRS", "领域事件 / Outbox", "模块化单体 / 微服务"]),
+        ("工程化与运维", "让项目具备交付和持续演进能力。", ["xUnit / 集成测试", "Playwright", "Docker Compose", "CI/CD", "OpenTelemetry / 日志 / 监控"])
+    ];
+}

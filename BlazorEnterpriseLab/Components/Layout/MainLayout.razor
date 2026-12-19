@@ -1,0 +1,23 @@
+@inherits LayoutComponentBase
+<BootstrapBlazorRoot>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand"><span class="brand-mark">B</span><span>Blazor Enterprise Lab</span></div>
+            <div class="sidebar-caption">学习导航</div>
+            <NavLink class="nav-item" href="/" Match="NavLinkMatch.All">⌂ 学习总览</NavLink>
+            <NavLink class="nav-item" href="/patients">♙ 患者管理示例</NavLink>
+            <NavLink class="nav-item" href="/architecture">◇ 架构与高级知识</NavLink>
+            <NavLink class="nav-item" href="/playground">⚙ Blazor 交互实验室</NavLink>
+            <div class="sidebar-caption mt-4">学习阶段</div>
+            <div class="stage-link">01 · C# 与 .NET 基础</div>
+            <div class="stage-link">02 · Blazor 组件</div>
+            <div class="stage-link">03 · Web API 与数据</div>
+            <div class="stage-link">04 · 工程化与部署</div>
+            <div class="sidebar-foot">仅供学习与演示，请勿录入真实患者信息。</div>
+        </aside>
+        <main class="main-area">
+            <header class="topbar"><strong>Blazor 全栈高级学习平台</strong><span class="environment-pill">.NET 10 · Interactive Server</span></header>
+            <section class="page-content">@Body</section>
+        </main>
+    </div>
+</BootstrapBlazorRoot>

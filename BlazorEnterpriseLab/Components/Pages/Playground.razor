@@ -1,0 +1,26 @@
+@page "/playground"
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+<PageTitle>Blazor 交互实验室</PageTitle>
+<div class="page-heading"><div><div class="eyebrow">INTERACTIVE LAB</div><h1>Blazor 交互实验室</h1><p>练习组件状态、事件回调、异步任务、取消令牌与 JavaScript 互操作。</p></div></div>
+<div class="content-card mb-3"><h2>组件状态与事件</h2><p>按钮点击次数：<strong class="counter-value">@_count</strong></p><button class="btn btn-primary" @onclick="() => _count++">增加计数</button><button class="btn btn-outline-secondary ms-2" @onclick="() => _count = 0">重置</button></div>
+<div class="content-card mb-3"><h2>异步任务与 CancellationToken</h2><p>@_status</p><button class="btn btn-primary" @onclick="RunAsync" disabled="@_running">开始模拟任务</button><button class="btn btn-outline-danger ms-2" @onclick="Cancel" disabled="@(!_running)">取消任务</button></div>
+<div class="content-card"><h2>JavaScript Interop</h2><button class="btn btn-outline-primary" @onclick="ShowToastAsync">调用 JS Module</button></div>
+@code {
+    private int _count;
+    private bool _running;
+    private string _status = "尚未运行。";
+    private CancellationTokenSource? _cts;
+    private async Task RunAsync() {
+        _cts = new(); _running = true; _status = "任务运行中...";
+        try { await Task.Delay(TimeSpan.FromSeconds(8), _cts.Token); _status = "任务完成。"; }
+        catch (OperationCanceledException) { _status = "任务已取消。"; }
+        finally { _running = false; _cts.Dispose(); _cts = null; }
+    }
+    private void Cancel() => _cts?.Cancel();
+    private async Task ShowToastAsync() {
+        var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/lab.js");
+        await module.InvokeVoidAsync("showToast", "Hello from Blazor");
+        await module.DisposeAsync();
+    }
+}

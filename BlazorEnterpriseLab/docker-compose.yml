@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: blazor-lab-postgres
+    environment:
+      POSTGRES_DB: blazor_lab
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - blazor_lab_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d blazor_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  blazor_lab_data:
