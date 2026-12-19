@@ -43,4 +43,4 @@ app.MapPatientEndpoints();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 app.Run();
 
-public partial class Program;
+public partial class Program { }
